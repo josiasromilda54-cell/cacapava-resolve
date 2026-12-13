@@ -422,6 +422,8 @@ async function toggleLike(id) {
     post.supports = before.supports;
     updateLikeUI(id);
     toast("Sem conexão. Não foi possível registrar o apoio agora.", "error");
+  } else {
+    updateLikeUI(id);
   }
 }
 

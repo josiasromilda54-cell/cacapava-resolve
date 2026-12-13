@@ -129,7 +129,7 @@ Também é possível exportar tudo pelo painel de gestão: botão **Baixar CSV**
 - `js/db.js` — IndexedDB (offline).
 - `supabase/schema.sql` — tabela, funções e políticas de segurança.
 - `js/admin.js` + `admin.html` — painel da equipe (login, status, resposta, encaminhamento, CSV).
-- `sw.js` — service worker (cache offline, versão atual `v1.8`).
+- `sw.js` — service worker (cache offline, versão atual `v1.9`).
 
 Toda escrita passa por funções do banco, com validação de tamanho e regra de autoria.
 A tabela não aceita leitura nem escrita direta, então a chave pública não permite

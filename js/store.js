@@ -58,6 +58,7 @@ export function normalizePost(row) {
     media: (row.media || []).filter((m) => m && m.src).map((m) => ({ type: m.type || "image", src: m.src })),
     author: row.author || "Morador",
     mine: !!row.mine,
+    liked: !!row.liked,
     secretaria: row.secretaria || "",
     encaminhadoPara: row.encaminhadoPara || "",
     encaminhadoEm: row.encaminhadoEm ? Number(row.encaminhadoEm) : null,
@@ -164,13 +165,17 @@ export const store = {
     return saved;
   },
 
-  /** Apoiar / remover apoio. */
+  /** Apoiar / remover apoio (o banco garante 1 por aparelho). */
   async support(post) {
     await db.putPost(post).catch(() => {});
     if (!supabaseReady()) return true;
     try {
-      const total = await rpc("cr_support", { p_id: post.id, p_delta: post.liked ? 1 : -1 });
-      if (typeof total === "number") post.supports = total;
+      const res = await rpc("cr_support", { p_id: post.id, p_device: deviceId() });
+      if (res && typeof res === "object") {
+        post.supports = Number(res.supports ?? post.supports);
+        post.liked = !!res.liked;
+      }
+      await db.putPost(post).catch(() => {});
       return true;
     } catch (err) {
       console.warn(err);

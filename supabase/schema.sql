@@ -33,6 +33,17 @@ create table if not exists public.posts (
 create index if not exists posts_created_idx on public.posts (created_at desc);
 create index if not exists posts_status_idx on public.posts (status);
 
+-- Um apoio por aparelho por reclamação (evita contagem duplicada).
+create table if not exists public.post_supports (
+  post_id uuid not null references public.posts(id) on delete cascade,
+  device_id text not null,
+  created_at bigint not null default (extract(epoch from now()) * 1000)::bigint,
+  primary key (post_id, device_id)
+);
+
+alter table public.post_supports enable row level security;
+revoke all on public.post_supports from anon, authenticated;
+
 -- Nada de acesso direto à tabela: só pelas funções abaixo.
 alter table public.posts enable row level security;
 revoke all on public.posts from anon, authenticated;
@@ -64,6 +75,10 @@ as $$
         'media', p.media,
         'author', p.author,
         'mine', (p.device_id = coalesce(p_device, '')),
+        'liked', exists (
+          select 1 from public.post_supports s
+          where s.post_id = p.id and s.device_id = coalesce(p_device, '')
+        ),
         'secretaria', p.secretaria,
         'encaminhadoPara', p.encaminhado_para,
         'encaminhadoEm', p.encaminhado_em,
@@ -163,23 +178,44 @@ begin
 end;
 $$;
 
--- Apoio (+1 / -1). Retorna o total atualizado.
-create or replace function public.cr_support(p_id uuid, p_delta int)
-returns int
+-- Apoio: alterna (apoiar/remover) por aparelho e devolve o total real.
+drop function if exists public.cr_support(uuid, int);
+create or replace function public.cr_support(p_id uuid, p_device text)
+returns jsonb
 language plpgsql
 security definer
 set search_path = public
 as $$
 declare
+  v_device text := left(coalesce(p_device, ''), 60);
   v_total int;
+  v_liked boolean;
 begin
-  update public.posts
-  set supports = greatest(0, supports + sign(coalesce(p_delta, 1))),
-      updated_at = (extract(epoch from now()) * 1000)::bigint
-  where id = p_id
-  returning supports into v_total;
+  if v_device = '' then
+    raise exception 'Aparelho não identificado.';
+  end if;
 
-  return coalesce(v_total, 0);
+  if exists (select 1 from public.post_supports where post_id = p_id and device_id = v_device) then
+    delete from public.post_supports where post_id = p_id and device_id = v_device;
+    update public.posts
+      set supports = greatest(0, supports - 1),
+          updated_at = (extract(epoch from now()) * 1000)::bigint
+      where id = p_id
+      returning supports into v_total;
+    v_liked := false;
+  else
+    insert into public.post_supports (post_id, device_id)
+    values (p_id, v_device)
+    on conflict do nothing;
+    update public.posts
+      set supports = supports + 1,
+          updated_at = (extract(epoch from now()) * 1000)::bigint
+      where id = p_id
+      returning supports into v_total;
+    v_liked := true;
+  end if;
+
+  return jsonb_build_object('supports', coalesce(v_total, 0), 'liked', v_liked);
 end;
 $$;
 
@@ -369,7 +405,7 @@ $$;
 grant execute on function public.cr_list(text) to anon, authenticated;
 grant execute on function public.cr_create(jsonb, text) to anon, authenticated;
 grant execute on function public.cr_comment(uuid, text, text, text) to anon, authenticated;
-grant execute on function public.cr_support(uuid, int) to anon, authenticated;
+grant execute on function public.cr_support(uuid, text) to anon, authenticated;
 grant execute on function public.cr_own_status(uuid, text, text) to anon, authenticated;
 grant execute on function public.cr_own_delete(uuid, text) to anon, authenticated;
 
