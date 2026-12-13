@@ -1,0 +1,56 @@
+{
+  "name": "Caçapava Resolve — sua cidade, sua voz",
+  "short_name": "Caçapava Resolve",
+  "description": "Registre problemas de Caçapava (SP) com foto e vídeo, acompanhe respostas e apoie as demandas do seu bairro.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./index.html#/inicio",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f2f6f2",
+  "theme_color": "#0b6b53",
+  "categories": ["government", "social", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nova reclamação",
+      "short_name": "Reclamar",
+      "description": "Registrar um problema da cidade",
+      "url": "./index.html#/inicio",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Bairros",
+      "short_name": "Bairros",
+      "description": "Ver demandas por bairro",
+      "url": "./index.html#/bairros",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

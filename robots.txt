@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cacapava-resolve.vercel.app/sitemap.xml
