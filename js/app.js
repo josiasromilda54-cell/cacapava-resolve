@@ -8,6 +8,7 @@ import {
   buildSeedPosts,
 } from "./data.js";
 import { db } from "./db.js";
+import { store } from "./store.js";
 
 /* ============================================================
    Utilidades
@@ -121,8 +122,17 @@ async function boot() {
   const notif = await db.getSetting("notif").catch(() => null);
   if (notif) state.settings = { ...state.settings, ...notif };
 
-  await ensureSeed();
-  state.posts = await db.allPosts();
+  if (!store.isRemote()) {
+    await ensureSeed();
+    state.posts = await db.allPosts();
+  } else {
+    try {
+      state.posts = await store.loadPosts();
+    } catch (err) {
+      state.posts = [];
+      toast(err.message || "Não foi possível carregar as reclamações.", "error");
+    }
+  }
 
   bindEvents();
   handleRoute();
@@ -402,13 +412,16 @@ function updateLikeUI(id) {
 async function toggleLike(id) {
   const post = state.posts.find((p) => p.id === id);
   if (!post) return;
+  const before = { liked: post.liked, supports: post.supports };
   post.liked = !post.liked;
   post.supports = Math.max(0, (post.supports || 0) + (post.liked ? 1 : -1));
   updateLikeUI(id);
-  try {
-    await db.putPost(post);
-  } catch {
-    toast("Não foi possível salvar o apoio.", "error");
+  const ok = await store.support(post);
+  if (!ok) {
+    post.liked = before.liked;
+    post.supports = before.supports;
+    updateLikeUI(id);
+    toast("Sem conexão. Não foi possível registrar o apoio agora.", "error");
   }
 }
 
@@ -669,6 +682,17 @@ function renderPerfil() {
         <button class="btn btn--ghost" type="button" data-action="share-app">Compartilhar</button>
       </div>
       <div class="setting-row">
+        <div class="setting-row__text"><strong>Painel de gestão</strong><small>Responder, moderar e encaminhar reclamações</small></div>
+        <a class="btn btn--ghost" href="admin.html">Abrir</a>
+      </div>
+      <div class="setting-row">
+        <div class="setting-row__text">
+          <strong>Reclamações compartilhadas</strong>
+          <small>${store.isRemote() ? "Ativo — todos os moradores veem as mesmas reclamações" : "Somente neste aparelho — veja o guia para ativar"}</small>
+        </div>
+        <span class="status-pill" data-tone="${store.isRemote() ? "done" : "progress"}"><span class="s-dot"></span>${store.isRemote() ? "Online" : "Local"}</span>
+      </div>
+      <div class="setting-row">
         <div class="setting-row__text"><strong>Exportar meus dados</strong><small>Baixe um arquivo com seus registros</small></div>
         <button class="btn btn--ghost" type="button" data-action="export">Exportar</button>
       </div>
@@ -679,9 +703,12 @@ function renderPerfil() {
     </div>
 
     <div class="about-card">
-      <strong>Caçapava Resolve</strong> · protótipo v1.0<br />
-      Um canal direto entre moradores e a cidade para registrar problemas com foto e vídeo, acompanhar respostas e somar apoios. Os dados deste protótipo ficam salvos apenas no seu aparelho (IndexedDB) — nada é enviado para servidores.<br /><br />
-      Próximos passos: cadastro de usuários, base de dados na nuvem, moderação, notificações push e integração com os canais oficiais da prefeitura.
+      <strong>Caçapava Resolve</strong> · ${store.isRemote() ? "versão compartilhada" : "versão local"}<br />
+      ${
+        store.isRemote()
+          ? "As reclamações são compartilhadas entre todos os moradores. O painel de gestão permite responder oficialmente, mudar o status e encaminhar cada demanda para a secretaria responsável."
+          : "Os dados ficam salvos apenas neste aparelho. Para que todos os moradores vejam as mesmas reclamações, ative o banco gratuito seguindo o arquivo COMO-ATIVAR-BANCO.md do projeto."
+      }
     </div>
   `;
 }
@@ -862,10 +889,10 @@ async function addComment(id, text) {
   };
   post.comments = post.comments || [];
   post.comments.push(comment);
-  try {
-    await db.putPost(post);
-  } catch {
-    toast("Não foi possível salvar o comentário.", "error");
+  const ok = await store.addComment(post, comment);
+  if (!ok) {
+    post.comments.pop();
+    toast("Sem conexão. Comentário não enviado.", "error");
     return;
   }
   const list = $("#commentsList");
@@ -1169,19 +1196,20 @@ async function submitPost(form) {
     liked: false,
   };
 
+  let saved = post;
   try {
-    await db.putPost(post);
+    saved = await store.createPost(post);
   } catch (err) {
     console.error(err);
     if (btn) {
       btn.disabled = false;
       btn.textContent = "Publicar reclamação";
     }
-    toast("Não foi possível salvar. O armazenamento pode estar cheio.", "error");
+    toast(err.message || "Não foi possível publicar. O armazenamento pode estar cheio.", "error");
     return;
   }
 
-  state.posts.unshift(post);
+  state.posts.unshift(saved);
   state.filters = { q: "", category: "all", status: "all", neigh: "all", sort: "recent" };
   closeSheet(false);
   toast("Reclamação publicada! Obrigado por participar.", "success");
@@ -1267,7 +1295,7 @@ async function resetDemo() {
   const seed = buildSeedPosts();
   for (const p of seed) await db.putPost(p);
   await db.setSetting("seeded", true);
-  state.posts = await db.allPosts();
+  state.posts = store.isRemote() ? await store.loadPosts().catch(() => []) : await db.allPosts();
   state.filters = { q: "", category: "all", status: "all", neigh: "all", sort: "recent" };
   closeSheet();
   renderPage(state.route);
@@ -1277,8 +1305,14 @@ async function resetDemo() {
 async function resolvePost(id, resolved) {
   const post = state.posts.find((p) => p.id === id);
   if (!post) return;
+  const before = post.status;
   post.status = resolved ? "resolvido" : "aberto";
-  await db.putPost(post);
+  const ok = await store.setStatus(post);
+  if (!ok) {
+    post.status = before;
+    toast("Sem conexão. Não foi possível alterar o status agora.", "error");
+    return;
+  }
   if (state.detailId === id) {
     openDetail(id);
     $("#overlay-root .sheet__body").scrollTop = 0;
@@ -1289,7 +1323,11 @@ async function resolvePost(id, resolved) {
 
 async function deletePost(id) {
   if (!window.confirm("Excluir esta publicação? Essa ação não pode ser desfeita.")) return;
-  await db.deletePost(id);
+  const ok = await store.remove(id);
+  if (!ok) {
+    toast("Sem conexão. Não foi possível excluir agora.", "error");
+    return;
+  }
   state.posts = state.posts.filter((p) => p.id !== id);
   closeSheet();
   rerenderFeedList();

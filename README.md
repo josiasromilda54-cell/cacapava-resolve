@@ -134,3 +134,44 @@ O script `publicar.ps1` recria a pasta `dist` e envia para produção na Vercel.
 Sem backend, cada aparelho guarda **apenas as próprias reclamações** (IndexedDB).
 Para que moradores, secretarias e vereadores vejam as mesmas reclamações, é necessário
 conectar um banco gratuito (Supabase) — próximo passo do projeto.
+
+---
+
+## 🔗 Reclamações compartilhadas (opcional, grátis)
+
+Por padrão o app grava no aparelho. Para todos verem as mesmas reclamações:
+
+1. Crie um projeto gratuito no **Supabase** (sem cartão).
+2. Rode `supabase/schema.sql` no SQL Editor.
+3. Copie a URL e a chave `anon public` para `js/config.js`.
+4. Rode `.\publicar.ps1`.
+
+Guia completo: **COMO-ATIVAR-BANCO.md**
+
+### O que já está pronto
+
+- `js/store.js` — grava local (offline) e sincroniza com o banco
+- Upload de fotos/vídeos para o Storage (bucket `midias`)
+- Autoria por aparelho: só quem publicou altera/exclui
+- Banco bloqueado para acesso direto (RLS + funções validadas)
+- Cache offline: abre sem internet e atualiza quando volta
+
+---
+
+## 🛠️ Painel de gestão
+
+**https://cacapava-resolve.vercel.app/admin.html**
+
+Recursos:
+
+- Login da equipe (Supabase Auth, e-mail e senha)
+- Lista com busca e filtros por status, categoria e secretaria
+- Mudança de status (Aberto → Em análise → Resolvido)
+- Resposta oficial destacada no app do morador
+- Encaminhamento para secretaria e vereador/responsável
+- Texto pronto para copiar, WhatsApp ou e-mail (com protocolo e fotos)
+- Anotação interna (não aparece para o morador)
+- Exportação CSV para relatórios e ofícios
+
+O painel só funciona depois de ativar o banco (passo acima). Sem isso, ele mostra
+as instruções de ativação — nenhuma reclamação fica exposta.

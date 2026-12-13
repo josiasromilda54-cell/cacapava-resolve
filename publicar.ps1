@@ -9,7 +9,7 @@ Set-Location $root
 Write-Host "1/3 Montando pasta dist..." -ForegroundColor Cyan
 if (Test-Path "$root\dist") { Remove-Item -Recurse -Force "$root\dist" }
 New-Item -ItemType Directory "$root\dist" | Out-Null
-Copy-Item "$root\index.html", "$root\manifest.webmanifest", "$root\sw.js", `
+Copy-Item "$root\index.html", "$root\admin.html", "$root\manifest.webmanifest", "$root\sw.js", `
           "$root\robots.txt", "$root\sitemap.xml" -Destination "$root\dist"
 Copy-Item "$root\css", "$root\js", "$root\assets" -Destination "$root\dist" -Recurse
 

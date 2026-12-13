@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0b6b53" />
+    <title>Painel de gestão · Caçapava Resolve</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body class="admin">
+    <header class="admin-top">
+      <a class="brand" href="index.html" aria-label="Caçapava Resolve — início">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 4c-11.6 0-21 9.2-21 20.6C11 40 32 60 32 60s21-20 21-35.4C53 13.2 43.6 4 32 4Z" fill="#0b6b53" />
+          <circle cx="32" cy="24" r="10.5" fill="#eaf6ef" />
+          <path d="m27.2 24.2 3.6 3.7 7.2-7.6" fill="none" stroke="#0b6b53" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Caçapava Resolve</span>
+      </a>
+      <span class="admin-top__tag">Painel de gestão</span>
+      <div class="admin-top__actions">
+        <a class="btn btn--ghost" href="index.html">Ver app</a>
+        <button class="btn btn--ghost" type="button" id="logoutBtn" hidden>Sair</button>
+      </div>
+    </header>
+
+    <main class="admin-main" id="adminMain"></main>
+    <div class="admin-toast-root" id="toastRoot" aria-live="polite"></div>
+
+    <script type="module" src="js/admin.js"></script>
+  </body>
+</html>
