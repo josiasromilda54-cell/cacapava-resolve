@@ -11,8 +11,8 @@
 //
 // O guia completo está em COMO-ATIVAR-BANCO.md
 
-export const SUPABASE_URL = "";
-export const SUPABASE_ANON_KEY = "";
+export const SUPABASE_URL = "https://gxxtjkjeqvypciccvkyn.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_G31xuiaLwMZJJGcFY_P45w_DXhLqdqs";
 
 const cleanUrl = () => SUPABASE_URL.trim().replace(/\/+$/, "");
 const cleanKey = () => SUPABASE_ANON_KEY.trim();

@@ -1,5 +1,14 @@
 # Como ativar as reclamações compartilhadas (grátis)
 
+> ✅ **STATUS: ATIVADO em 13/12/2026.**
+>
+> - Projeto Supabase: `cacapava-resolve` — ref `gxxtjkjeqvypciccvkyn` (região us-east-1)
+> - URL e chave pública já estão em `js/config.js` (site publicado e funcionando)
+> - Banco, funções, RLS e bucket `midias` criados
+> - Login do painel: `josiasromilda54@gmail.com` — senha guardada no arquivo de senhas do computador
+>
+> Este documento fica como referência para recriar o banco em outro projeto/conta.
+
 Hoje o app funciona **só no aparelho de cada pessoa**. Para moradores, secretarias e
 vereadores verem as mesmas reclamações, precisamos de um banco de dados na nuvem.
 O caminho gratuito recomendado é o **Supabase** (plano Free, sem cartão).
@@ -129,7 +138,7 @@ Também é possível exportar tudo pelo painel de gestão: botão **Baixar CSV**
 - `js/db.js` — IndexedDB (offline).
 - `supabase/schema.sql` — tabela, funções e políticas de segurança.
 - `js/admin.js` + `admin.html` — painel da equipe (login, status, resposta, encaminhamento, CSV).
-- `sw.js` — service worker (cache offline, versão atual `v1.9`).
+- `sw.js` — service worker (cache offline, versão atual `v2.0`).
 
 Toda escrita passa por funções do banco, com validação de tamanho e regra de autoria.
 A tabela não aceita leitura nem escrita direta, então a chave pública não permite
