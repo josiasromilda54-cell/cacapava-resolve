@@ -1,5 +1,5 @@
 /* Caçapava Resolve — service worker (offline) */
-const CACHE = "cacapava-resolve-v2.0";
+const CACHE = "cacapava-resolve-v2.2";
 const CORE = [
   "./",
   "./index.html",
@@ -14,6 +14,7 @@ const CORE = [
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./assets/apple-touch-icon.png",
+  "./assets/bandeira-cacapava.png",
 ];
 
 self.addEventListener("install", (event) => {

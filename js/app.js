@@ -199,6 +199,9 @@ function renderFeed() {
   const stats = feedStats();
   return `
     <section class="hero" aria-label="Apresentação">
+      <span class="hero__flag">
+        <img src="assets/bandeira-cacapava.png" alt="Bandeira de Caçapava" width="228" height="156" />
+      </span>
       <span class="hero__eyebrow"><span class="dot"></span>${CITY.name} · ${CITY.state} — participação cidadã</span>
       <h1>Sua cidade,<br /><em>sua voz.</em></h1>
       <p>Registre buracos, iluminação, lixo, saúde e outros problemas do seu bairro com foto e vídeo. Acompanhe as respostas e apoie o que precisa ser resolvido.</p>
