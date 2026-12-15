@@ -92,7 +92,7 @@ Depois é só abrir pelo ícone, como qualquer aplicativo.
 https://cacapava-resolve.vercel.app/admin.html
 
 - E-mail: josiasromilda54@gmail.com
-- Senha: EquipeCacapava2026!
+- Senha: JR Caçapava 84
 
 Funções: ver todas as reclamações, mudar status, publicar resposta oficial, encaminhar para secretaria/vereador (texto pronto para WhatsApp e e-mail), anotação interna e exportar CSV.
 
@@ -100,7 +100,18 @@ Funções: ver todas as reclamações, mudar status, publicar resposta oficial, 
 
 ## 7. Materiais de impressão
 
-- `divulgacao/qr-code-cacapava-resolve.png` — QR code do app (validado)
-- `divulgacao/cartaz-a4.png` — cartaz A4 pronto para imprimir
+- `divulgacao/qr-code-cacapava-resolve.png` - QR code do app (validado)
+- `divulgacao/cartaz-a4.png` - cartaz A4 pronto para imprimir
+- `assets/share.png` - imagem que aparece quando o link é compartilhado no WhatsApp
 
 Os dois apontam para https://cacapava-resolve.vercel.app
+
+O cartaz e a imagem de compartilhamento trazem o crédito **Desenvolvido pela JR Design Digital**, com o logo da marca.
+
+## 8. Créditos
+
+Aplicativo criado pela **JR Design Digital** - criação digital, visual e gráfica.
+
+- WhatsApp: (12) 98112-4578 - https://wa.me/5512981124578
+- Instagram: https://www.instagram.com/jr.design.digital/
+- Site: https://jrdesigndigital.com.br

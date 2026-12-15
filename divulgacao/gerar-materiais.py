@@ -21,6 +21,34 @@ def font(path, size):
         return ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", size)
 
 
+LOGO = os.path.join(ROOT, "assets", "jr-design-digital.png")
+LOGO_BG = (16, 16, 16)
+
+
+def paste_logo(img, width=300, right=None, bottom=None, center_x=False, caption=None,
+               caption_fill=(178, 214, 199)):
+    """Cola o logo da JR Design Digital num cartão escuro arredondado."""
+    logo = Image.open(LOGO).convert("RGB")
+    h = round(logo.height * width / logo.width)
+    logo = logo.resize((width, h), Image.LANCZOS)
+    pad = max(8, round(width * 0.035))
+    bw, bh = width + pad * 2, h + pad * 2
+    if center_x:
+        x0 = (img.width - bw) // 2
+    else:
+        x0 = right - bw
+    y0 = bottom - bh
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([x0, y0, x0 + bw, y0 + bh], radius=round(pad * 1.5), fill=LOGO_BG)
+    img.paste(logo, (x0 + pad, y0 + pad))
+    if caption:
+        f = font(FONT_R, 19)
+        w = d.textlength(caption, font=f)
+        d.text(((img.width - w) / 2 if center_x else x0 + (bw - w) / 2, y0 - 30), caption,
+               font=f, fill=caption_fill)
+    return (x0, y0, x0 + bw, y0 + bh)
+
+
 def center_text(d, box, text, f, fill):
     x0, y0, x1, y1 = box
     w = d.textlength(text, font=f)
@@ -89,6 +117,11 @@ def make_share():
     d.rounded_rectangle([82, 462, 302, 516], radius=27, fill=(255, 255, 255, 235))
     d.text((110, 476), "Caçapava · SP", font=font(FONT_SB, 24), fill=GREEN)
     d.text((82, 558), "cacapava-resolve.vercel.app", font=font(FONT_R, 23), fill=(178, 214, 199))
+    box = paste_logo(img, width=286, right=1128, bottom=618)
+    cap = "App criado por"
+    fcap = font(FONT_R, 20)
+    wcap = d.textlength(cap, font=fcap)
+    d.text((box[0] - 14 - wcap, (box[1] + box[3]) / 2 - 13), cap, font=fcap, fill=(178, 214, 199))
     img.convert("RGB").save(os.path.join(ROOT, "assets", "share.png"), quality=92)
     print("share.png ok")
 
@@ -139,10 +172,12 @@ def make_poster():
                 font(FONT_SB, 23), GREEN)
 
     # rodapé
-    center_text(d, (70, 1490, W - 70, 1545), "cacapava-resolve.vercel.app", font(FONT_SB, 34), GREEN)
-    center_text(d, (80, 1560, W - 80, 1610), "100% gratuito · funciona no navegador do celular", font(FONT_R, 22), (95, 112, 102))
-    center_text(d, (80, 1625, W - 80, 1672),
+    center_text(d, (70, 1455, W - 70, 1510), "cacapava-resolve.vercel.app", font(FONT_SB, 34), GREEN)
+    center_text(d, (80, 1518, W - 80, 1568), "100% gratuito · funciona no navegador do celular", font(FONT_R, 22), (95, 112, 102))
+    center_text(d, (80, 1574, W - 80, 1621),
                 "Projeto independente, sem vínculo oficial com a Prefeitura de Caçapava.", font(FONT_R, 17), (140, 152, 144))
+    paste_logo(img, width=260, bottom=1728, center_x=True,
+               caption="Desenvolvido pela JR Design Digital", caption_fill=(110, 128, 118))
     img.save(os.path.join(BASE, "cartaz-a4.png"), quality=95)
     print("cartaz ok")
 
