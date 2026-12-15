@@ -90,9 +90,19 @@ body.admin {
 
 @media (max-width: 560px) {
   .admin-credit {
-    flex-direction: column;
-    text-align: center;
+    flex-direction: row;
+    justify-content: center;
+    text-align: left;
     gap: 10px;
+    padding: 4px 16px 24px;
+  }
+
+  .admin-credit img {
+    width: 100px;
+  }
+
+  .admin-credit p {
+    font-size: 11px;
   }
 }
 

@@ -8,7 +8,7 @@
 - Painel: https://cacapava-resolve.vercel.app/admin.html
 - GitHub: josiasromilda54-cell/cacapava-resolve (branch `main`, tudo enviado)
 - Último commit: `6fd21f3` — Crédito JR Design Digital no cartaz A4 e na imagem de compartilhamento
-- Cache do service worker: `cacapava-resolve-v2.7`
+- Cache do service worker: `cacapava-resolve-v2.8`
 
 ## Login do painel
 
@@ -30,13 +30,20 @@
   - cartaz A4 e imagem de compartilhamento (`assets/share.png`)
   - README e textos de divulgação
 
-## Próximo passo combinado (quando o usuário voltar)
+- Crédito mais **discreto no celular**: no rodapé do app o logo tem 100 px (antes 184 px) em linha; no Perfil 124 px; no painel 100 px
+- Materiais de divulgação prontos em `divulgacao/`:
+  - `cartaz-a4.png`
+  - `instagram-feed-1080x1350.png` (feed)
+  - `instagram-story-1080x1920.png` (story)
+  - `qr-code-cacapava-resolve.png`
+  - `gerar-materiais.py` (regera todos de uma vez: `python divulgacao/gerar-materiais.py`)
 
-Gerar materiais extras de divulgação com o crédito da JR Design Digital:
+## Próximo passo
 
-1. Versão **1080×1350** (feed do Instagram)
-2. Versão **1080×1920** (story)
-3. Publicar em `divulgacao/` e commitar
+Nenhum pedido em aberto. Aguardar o usuário. Ideias possíveis:
+- Postar as artes do Instagram (feed + story)
+- Imprimir o cartaz A4
+- Divulgar o link `https://cacapava-resolve.vercel.app/?v=2` para atualizar o preview no WhatsApp
 
 ## Como publicar uma alteração
 

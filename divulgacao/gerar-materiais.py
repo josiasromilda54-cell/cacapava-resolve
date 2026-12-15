@@ -182,9 +182,140 @@ def make_poster():
     print("cartaz ok")
 
 
+def paste_rounded(img, src, xy, size, radius):
+    q = src.convert("RGB").resize((size, size), Image.LANCZOS)
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, size, size], radius=radius, fill=255)
+    img.paste(q, xy, mask)
+
+
+def make_social_background(w, h):
+    img = gradient(w, h, (14, 130, 101), (4, 48, 37)).convert("RGBA")
+    deco = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(deco)
+    dd.ellipse([w - 420, -260, w + 300, 460], fill=(255, 255, 255, 16))
+    dd.ellipse([-300, h - 620, 360, h + 40], fill=(0, 0, 0, 38))
+    dd.ellipse([w - 360, h * 0.55, w - 60, h * 0.55 + 300], fill=(255, 255, 255, 10))
+    return Image.alpha_composite(img, deco)
+
+
+def fit_font(d, path, size, text, max_width, min_size=14):
+    """Reduz a fonte até o texto caber em max_width."""
+    while size > min_size:
+        f = font(path, size)
+        if d.textlength(text, font=f) <= max_width:
+            return f
+        size -= 1
+    return font(path, size)
+
+
+def draw_chip(d, x, y, text, f, h=54, pad_x=24, fill=(28, 112, 90), color=CREAM):
+    w = d.textlength(text, font=f) + pad_x * 2
+    d.rounded_rectangle([x, y, x + w, y + h], radius=h // 2, fill=fill)
+    asc, desc = f.getmetrics()
+    d.text((x + pad_x, y + (h - (asc + desc)) / 2), text, font=f, fill=color)
+    return w
+
+
+def draw_chips_row(d, W, y, items, f, gap=14, **kw):
+    pad_x = kw.get("pad_x", 24)
+    widths = [d.textlength(t, font=f) + pad_x * 2 for t in items]
+    total = sum(widths) + gap * (len(items) - 1)
+    x = (W - total) / 2
+    for t in items:
+        x += draw_chip(d, x, y, t, f, **kw) + gap
+
+
+def make_instagram_feed(qr_path):
+    W, H = 1080, 1350
+    img = make_social_background(W, H)
+    draw_pin(img, W // 2, 112, 52)
+    d = ImageDraw.Draw(img)
+
+    center_text(d, (40, 236, W - 40, 340), "Caçapava Resolve", font(FONT_B, 88), CREAM)
+    center_text(d, (40, 348, W - 40, 420), "Sua cidade, sua voz.", font(FONT_B, 54), AMBER)
+
+    # chips de recursos
+    fchip = font(FONT_SB, 24)
+    draw_chips_row(d, W, 448, ["Foto e vídeo", "Apoio da comunidade", "Respostas oficiais"], fchip)
+
+    # cartão com QR code + chamada
+    d.rounded_rectangle([60, 540, W - 60, 1096], radius=36, fill=(255, 255, 255))
+    qr = Image.open(qr_path).convert("RGB")
+    qr_size = 470
+    paste_rounded(img, qr, (100, 594), qr_size, 28)
+    d = ImageDraw.Draw(img)
+    tx = 622
+    maxw = (W - 60) - 44 - tx
+    f1 = fit_font(d, FONT_B, 44, "Aponte a câmera", maxw)
+    f2 = fit_font(d, FONT_R, 30, "do seu bairro com foto", maxw)
+    d.text((tx, 614), "Aponte a câmera", font=f1, fill=(18, 33, 26))
+    d.text((tx, 672), "do celular", font=f1, fill=(18, 33, 26))
+    d.text((tx, 756), "e registre o problema", font=f2, fill=(68, 88, 78))
+    d.text((tx, 798), "do seu bairro com foto", font=f2, fill=(68, 88, 78))
+    d.text((tx, 840), "e vídeo.", font=f2, fill=(68, 88, 78))
+    d.rounded_rectangle([tx, 900, tx + 300, 956], radius=28, fill=(226, 242, 236))
+    d.text((tx + 26, 917), "100% gratuito", font=font(FONT_SB, 26), fill=GREEN)
+    furl = fit_font(d, FONT_SB, 25, "cacapava-resolve.vercel.app", maxw)
+    d.text((tx, 992), "cacapava-resolve.vercel.app", font=furl, fill=GREEN)
+
+    # rodapé: crédito
+    fcap = fit_font(d, FONT_SB, 25, "Desenvolvido pela JR Design Digital", W - 120)
+    center_text(d, (40, 1108, W - 40, 1148), "Desenvolvido pela JR Design Digital", fcap, (214, 236, 226))
+    box = paste_logo(img, width=300, bottom=1254, center_x=True)
+    d = ImageDraw.Draw(img)
+    legal = "Projeto independente, sem vínculo oficial com a Prefeitura de Caçapava."
+    fl = fit_font(d, FONT_R, 17, legal, W - 100)
+    center_text(d, (40, box[3] + 16, W - 40, H), legal, fl, (150, 178, 166))
+    img.convert("RGB").save(os.path.join(BASE, "instagram-feed-1080x1350.png"), quality=95)
+    print("instagram feed ok")
+
+
+def make_instagram_story(qr_path):
+    W, H = 1080, 1920
+    img = make_social_background(W, H)
+    draw_pin(img, W // 2, 400, 132)
+    d = ImageDraw.Draw(img)
+
+    center_text(d, (60, 640, W - 60, 760), "Caçapava Resolve", font(FONT_B, 104), CREAM)
+    center_text(d, (60, 772, W - 60, 862), "Sua cidade, sua voz.", font(FONT_B, 62), AMBER)
+    center_text(d, (90, 878, W - 90, 946),
+                "Registre problemas do seu bairro com foto e vídeo,", font(FONT_R, 31), (214, 236, 226))
+    center_text(d, (90, 922, W - 90, 990),
+                "apoie as demandas da cidade e acompanhe as respostas.", font(FONT_R, 31), (214, 236, 226))
+
+    # cartão do QR
+    d.rounded_rectangle([108, 1050, W - 108, 1616], radius=40, fill=(255, 255, 255))
+    qr = Image.open(qr_path).convert("RGB")
+    paste_rounded(img, qr, (156, 1108), 478, 30)
+    d = ImageDraw.Draw(img)
+    tx = 672
+    maxw = (W - 108) - 32 - tx
+    f1 = fit_font(d, FONT_B, 42, "câmera do", maxw)
+    d.text((tx, 1146), "Aponte a", font=f1, fill=(18, 33, 26))
+    d.text((tx, 1200), "câmera do", font=f1, fill=(18, 33, 26))
+    d.text((tx, 1254), "celular", font=f1, fill=(18, 33, 26))
+    d.text((tx, 1338), "100% gratuito", font=fit_font(d, FONT_SB, 27, "100% gratuito", maxw), fill=GREEN)
+    d.text((tx, 1380), "e instalável", font=fit_font(d, FONT_SB, 27, "e instalável", maxw), fill=GREEN)
+    d.text((tx, 1454), "cacapava-resolve", font=fit_font(d, FONT_SB, 23, "cacapava-resolve", maxw), fill=(68, 88, 78))
+    d.text((tx, 1488), ".vercel.app", font=fit_font(d, FONT_SB, 23, ".vercel.app", maxw), fill=(68, 88, 78))
+
+    # rodapé: crédito (acima da zona segura do story)
+    paste_logo(img, width=300, bottom=1772, center_x=True)
+    d = ImageDraw.Draw(img)
+    cap = "Desenvolvido pela JR Design Digital"
+    fcap = fit_font(d, FONT_SB, 24, cap, W - 100)
+    center_text(d, (40, 1784, W - 40, 1830), cap, fcap, (214, 236, 226))
+    img.convert("RGB").save(os.path.join(BASE, "instagram-story-1080x1920.png"), quality=95)
+    print("instagram story ok")
+
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
     make_share()
     make_apple_icon()
-    make_qr(os.path.join(BASE, "qr-code-cacapava-resolve.png"))
+    qr_path = os.path.join(BASE, "qr-code-cacapava-resolve.png")
+    make_qr(qr_path)
     make_poster()
+    make_instagram_feed(qr_path)
+    make_instagram_story(qr_path)

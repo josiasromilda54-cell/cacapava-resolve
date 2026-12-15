@@ -102,11 +102,13 @@ Funções: ver todas as reclamações, mudar status, publicar resposta oficial, 
 
 - `divulgacao/qr-code-cacapava-resolve.png` - QR code do app (validado)
 - `divulgacao/cartaz-a4.png` - cartaz A4 pronto para imprimir
+- `divulgacao/instagram-feed-1080x1350.png` - arte para o feed do Instagram (com QR code e crédito)
+- `divulgacao/instagram-story-1080x1920.png` - arte para o story do Instagram (com QR code e crédito)
 - `assets/share.png` - imagem que aparece quando o link é compartilhado no WhatsApp
 
-Os dois apontam para https://cacapava-resolve.vercel.app
+Todos os materiais apontam para https://cacapava-resolve.vercel.app e trazem o crédito **Desenvolvido pela JR Design Digital**, com o logo da marca.
 
-O cartaz e a imagem de compartilhamento trazem o crédito **Desenvolvido pela JR Design Digital**, com o logo da marca.
+Para gerar de novo todos os materiais: `python divulgacao/gerar-materiais.py`
 
 ## 8. Créditos
 

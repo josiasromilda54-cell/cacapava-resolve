@@ -1435,19 +1435,34 @@ main {
 }
 
 @media (max-width: 640px) {
+  .app-credit {
+    padding: 2px 18px 108px;
+  }
+
   .app-credit__inner {
-    flex-direction: column;
-    text-align: center;
-    gap: 12px;
-    padding: 16px;
+    flex-direction: row;
+    justify-content: center;
+    text-align: left;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    box-shadow: 0 8px 18px rgba(8, 30, 24, 0.16);
   }
 
   .app-credit__logo {
-    width: 184px;
+    width: 100px;
+    border-radius: 7px;
+  }
+
+  .app-credit__text {
+    font-size: 11px;
+    line-height: 1.45;
   }
 
   .credit-card__logo {
-    width: 190px;
+    width: 124px;
+    border-radius: 10px;
+    margin-bottom: 12px;
   }
 }
 
