@@ -199,8 +199,8 @@ function renderFeed() {
   const stats = feedStats();
   return `
     <section class="hero" aria-label="Apresentação">
-      <span class="hero__flag">
-        <img src="assets/bandeira-cacapava.png" alt="Bandeira de Caçapava" width="228" height="156" />
+      <span class="hero__crest">
+        <img src="assets/brasao-cacapava.png" alt="Brasão de Caçapava" width="480" height="480" />
       </span>
       <span class="hero__eyebrow"><span class="dot"></span>${CITY.name} · ${CITY.state} — participação cidadã</span>
       <h1>Sua cidade,<br /><em>sua voz.</em></h1>
@@ -491,12 +491,17 @@ function renderBairros() {
     }
 
     <div class="section-head">
-      <h2>Bairros atendidos</h2>
-      <p>${NEIGHBORHOODS.length} localidades</p>
+      <h2>Todos os bairros</h2>
+      <p>${NEIGHBORHOODS.length} bairros e localidades</p>
     </div>
-    <div class="chips" style="flex-wrap:wrap; overflow:visible; gap:8px">
+    <div class="search neigh-search">
+      ${ICONS.search}
+      <input id="neighSearch" type="search" placeholder="Buscar bairro…" autocomplete="off" aria-label="Buscar bairro" />
+    </div>
+    <div class="chips neigh-chips" id="neighChips">
       ${NEIGHBORHOODS.map((n) => `<button class="chip" type="button" data-action="filter-neigh" data-neigh="${esc(n)}">${esc(n)}</button>`).join("")}
     </div>
+    <p class="neigh-empty" id="neighEmpty" hidden>Nenhum bairro encontrado com esse nome.</p>
 
     <div class="about-card">
       <strong>Por que separar por bairro?</strong><br />
@@ -1621,6 +1626,25 @@ function onInput(e) {
   if (e.target.id === "searchInput") {
     state.filters.q = e.target.value;
     rerenderFeedList();
+  }
+  if (e.target.id === "neighSearch") {
+    const q = e.target.value
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+    let shown = 0;
+    $$("#neighChips .chip").forEach((btn) => {
+      const name = (btn.dataset.neigh || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      const match = !q || name.includes(q);
+      btn.hidden = !match;
+      if (match) shown += 1;
+    });
+    const empty = $("#neighEmpty");
+    if (empty) empty.hidden = shown > 0;
   }
 }
 

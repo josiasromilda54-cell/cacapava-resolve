@@ -317,47 +317,42 @@ main {
   box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
 }
 
-/* Bandeira de Caçapava no canto do destaque */
-.hero__flag {
+/* Brasão de Caçapava em destaque */
+.hero__crest {
   position: absolute;
-  top: 24px;
-  right: 24px;
-  display: inline-block;
-  width: 128px;
-  padding: 5px;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 14px;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.4);
-  transform: rotate(-2deg);
+  top: 20px;
+  right: 20px;
+  display: block;
+  width: 112px;
+  height: 112px;
+  padding: 6px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.55);
   z-index: 1;
-  animation: flagIn 0.6s ease both;
+  animation: crestIn 0.5s ease both;
 }
 
-.hero__flag img {
+.hero__crest img {
   display: block;
   width: 100%;
-  height: auto;
-  border-radius: 9px;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
 }
 
-@keyframes flagIn {
-  from {
-    opacity: 0;
-    transform: rotate(-8deg) translateY(-8px) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(-2deg) translateY(0) scale(1);
-  }
+@keyframes crestIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 @media (max-width: 720px) {
-  .hero__flag {
+  .hero__crest {
     position: static;
     display: block;
-    width: 112px;
+    width: 96px;
+    height: 96px;
     margin: 0 0 14px;
-    transform: none;
     animation: none;
   }
   .hero {
@@ -366,7 +361,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__flag {
+  .hero__crest {
     animation: none;
   }
 }
@@ -597,6 +592,41 @@ main {
 }
 .chips::-webkit-scrollbar {
   display: none;
+}
+
+/* Lista completa de bairros */
+.neigh-search {
+  max-width: 420px;
+  margin: 2px 0 12px;
+}
+
+.neigh-chips {
+  flex-wrap: wrap;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: 300px;
+  padding: 4px 6px 4px 2px;
+  scrollbar-width: thin;
+}
+
+.neigh-chips::-webkit-scrollbar {
+  display: block;
+  width: 8px;
+}
+
+.neigh-chips::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+}
+
+.neigh-chips .chip[hidden] {
+  display: none !important;
+}
+
+.neigh-empty {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 6px 0 2px;
 }
 
 .chip {
