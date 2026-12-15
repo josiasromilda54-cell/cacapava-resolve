@@ -720,6 +720,37 @@ function renderPerfil() {
           : "Os dados ficam salvos apenas neste aparelho. Para que todos os moradores vejam as mesmas reclamações, ative o banco gratuito seguindo o arquivo COMO-ATIVAR-BANCO.md do projeto."
       }
     </div>
+
+    <section class="credit-card" aria-label="Quem desenvolveu este aplicativo">
+      <img
+        class="credit-card__logo"
+        src="assets/jr-design-digital.png"
+        alt="JR Design Digital — criação digital, visual e gráfica"
+        width="1082"
+        height="262"
+        loading="lazy"
+      />
+      <h3>Desenvolvido pela JR Design Digital</h3>
+      <p>
+        Este aplicativo foi criado pela <strong>JR Design Digital</strong> — criação digital, visual e gráfica.
+        Do projeto visual à programação, feito para aproximar os moradores e o poder público.
+      </p>
+      <p class="credit-card__pitch">
+        <strong>Quer um aplicativo assim?</strong> A JR Design Digital desenvolve apps, sites, identidade visual
+        e materiais gráficos para cidades, empresas, campanhas e projetos.
+      </p>
+      <div class="credit-card__actions">
+        <a
+          class="btn btn--primary"
+          href="https://wa.me/5512981124578?text=Ol%C3%A1!%20Vi%20o%20app%20Ca%C3%A7apava%20Resolve%20e%20quero%20um%20aplicativo%20assim."
+          target="_blank"
+          rel="noopener"
+          >Pedir orçamento no WhatsApp</a
+        >
+        <a class="btn btn--ghost" href="https://www.instagram.com/jr.design.digital/" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn--ghost" href="https://jrdesigndigital.com.br" target="_blank" rel="noopener">Site</a>
+      </div>
+    </section>
   `;
 }
 

@@ -177,3 +177,15 @@ Recursos:
 
 O painel só funciona depois de ativar o banco (passo acima). Sem isso, ele mostra
 as instruções de ativação — nenhuma reclamação fica exposta.
+
+---
+
+## Créditos
+
+Aplicativo idealizado, desenhado e desenvolvido pela **JR Design Digital** — criação digital, visual e gráfica.
+
+- WhatsApp: (12) 98112-4578 — https://wa.me/5512981124578
+- Instagram: https://www.instagram.com/jr.design.digital/
+- Site: https://jrdesigndigital.com.br
+
+O crédito aparece no rodapé do app (todas as abas), na aba **Perfil** e no rodapé do painel de gestão, com convite para quem quiser um aplicativo semelhante.
