@@ -124,7 +124,16 @@ async function signIn(email, password) {
     let msg = "E-mail ou senha incorretos.";
     try {
       const body = await res.json();
-      if (body.error_description) msg = body.error_description;
+      const code = body.error_code || body.code;
+      if (res.status === 429) {
+        msg = "Muitas tentativas seguidas. Aguarde 1 minuto e tente novamente.";
+      } else if (code === "invalid_credentials" || res.status === 400) {
+        msg = "E-mail ou senha incorretos. Confira se o Caps Lock está ligado e digite a senha exatamente como recebeu (o e-mail não tem acento e termina em @gmail.com).";
+      } else if (body.msg) {
+        msg = body.msg;
+      } else if (body.error_description) {
+        msg = body.error_description;
+      }
     } catch {}
     throw new Error(msg);
   }
@@ -196,6 +205,17 @@ function render() {
   if (!state.session?.access_token) {
     main.innerHTML = loginHTML();
     $("#loginForm")?.addEventListener("submit", onLogin);
+    $("#passToggle")?.addEventListener("click", () => {
+      const input = $("#loginPass");
+      const btn = $("#passToggle");
+      if (!input || !btn) return;
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Ocultar" : "Mostrar";
+      btn.setAttribute("aria-pressed", String(show));
+      btn.setAttribute("aria-label", show ? "Ocultar senha" : "Mostrar senha");
+      input.focus();
+    });
     return;
   }
   main.innerHTML = dashboardHTML();
@@ -231,25 +251,32 @@ function loginHTML() {
       <p>Entre com o e-mail e a senha da equipe responsável pelas reclamações.</p>
       <form id="loginForm" novalidate>
         <label class="admin-label" for="loginEmail">E-mail
-          <input class="field" id="loginEmail" name="email" type="email" autocomplete="username" required placeholder="equipe@cacapava.sp.gov.br" />
+          <input class="field" id="loginEmail" name="email" type="email" autocomplete="username"
+            inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" required
+            placeholder="equipe@cacapava.sp.gov.br" />
         </label>
         <label class="admin-label" for="loginPass">Senha
-          <input class="field" id="loginPass" name="password" type="password" autocomplete="current-password" required placeholder="••••••••" />
+          <span class="pass-wrap">
+            <input class="field" id="loginPass" name="password" type="password" autocomplete="current-password"
+              autocapitalize="none" autocorrect="off" spellcheck="false" required placeholder="••••••••" />
+            <button class="pass-toggle" type="button" id="passToggle" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button>
+          </span>
         </label>
         <button class="btn btn--primary btn--block" type="submit" id="loginBtn">Entrar</button>
       </form>
       <div class="gate__hint">
-        Acesso restrito. O login é criado no Supabase em <strong>Authentication → Users</strong>.
+        Acesso restrito à equipe. Se aparecer “e-mail ou senha incorretos”, toque em <strong>Mostrar</strong> para conferir o que foi digitado — e veja se o Caps Lock está ligado.
       </div>
     </div>`;
 }
 
 async function onLogin(event) {
   event.preventDefault();
-  const email = $("#loginEmail").value.trim();
-  const password = $("#loginPass").value;
+  const email = $("#loginEmail").value.trim().toLowerCase();
+  const password = $("#loginPass").value.trim();
   const btn = $("#loginBtn");
   if (!email || !password) return toast("Preencha e-mail e senha.", "error");
+  if (!email.includes("@") || !email.includes(".")) return toast("Confira o e-mail: falta o @ ou o final (ex.: @gmail.com).", "error");
   if (btn) {
     btn.disabled = true;
     btn.textContent = "Entrando…";
