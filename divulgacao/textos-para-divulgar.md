@@ -114,6 +114,6 @@ Para gerar de novo todos os materiais: `python divulgacao/gerar-materiais.py`
 
 Aplicativo criado pela **JR Design Digital** - criação digital, visual e gráfica.
 
-- WhatsApp: (12) 98112-4578 - https://wa.me/5512981124578
+- WhatsApp: (12) 98105-7254 - https://wa.me/5512981057254
 - Instagram: https://www.instagram.com/jr.design.digital/
 - Site: https://jrdesigndigital.com.br

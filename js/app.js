@@ -742,7 +742,7 @@ function renderPerfil() {
       <div class="credit-card__actions">
         <a
           class="btn btn--primary"
-          href="https://wa.me/5512981124578?text=Ol%C3%A1!%20Vi%20o%20app%20Ca%C3%A7apava%20Resolve%20e%20quero%20um%20aplicativo%20assim."
+          href="https://wa.me/5512981057254?text=Ol%C3%A1!%20Vi%20o%20app%20Ca%C3%A7apava%20Resolve%20e%20quero%20um%20aplicativo%20assim."
           target="_blank"
           rel="noopener"
           >Pedir orçamento no WhatsApp</a

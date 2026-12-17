@@ -1,5 +1,5 @@
 /* Caçapava Resolve — service worker (offline) */
-const CACHE = "cacapava-resolve-v2.8";
+const CACHE = "cacapava-resolve-v2.9";
 const CORE = [
   "./",
   "./index.html",
