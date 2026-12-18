@@ -1,14 +1,14 @@
 # RETOMAR AQUI — Caçapava Resolve
 
-Última atualização: 15/12/2026
+Última atualização: 17/12/2026
 
 ## Situação: TUDO SALVO E PUBLICADO
 
 - Site: https://cacapava-resolve.vercel.app
 - Painel: https://cacapava-resolve.vercel.app/admin.html
 - GitHub: josiasromilda54-cell/cacapava-resolve (branch `main`, tudo enviado)
-- Último commit: `6fd21f3` — Crédito JR Design Digital no cartaz A4 e na imagem de compartilhamento
-- Cache do service worker: `cacapava-resolve-v2.8`
+- Último commit: \c5ecb9d\ — Corrige WhatsApp para (12) 98105-7254 e atualiza cache v2.9 (telefone antigo (12) 98112-4578 removido de index.html, admin.html, js/app.js e divulgacao/textos-para-divulgar.md)
+- Cache do service worker: `cacapava-resolve-v2.9`
 
 ## Login do painel
 
@@ -61,3 +61,9 @@ git push
 - Nunca colocar a chave `service_role` no site; só a publishable.
 - `sw.js` não cacheia `admin.*`; subir o `CACHE` quando mudar assets.
 - WhatsApp guarda preview de link por dias; para forçar imagem nova use `?v=2` na URL.
+
+
+## Atualização 17/12/2026
+- Telefone antigo removido; WhatsApp novo (12) 98105-7254 em todo o app.
+- Cache do service worker: `cacapava-resolve-v2.9`.
+- Commit `c5ecb9d` no `main`; deploy `vercel --prod` publicado e conferido.
